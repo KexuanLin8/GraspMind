@@ -1,0 +1,13 @@
+torch>=2.0
+numpy
+scipy
+scikit-learn
+matplotlib
+open3d
+transformers
+Pillow
+gymnasium
+mani_skill>=3.0
+sapien>=3.0
+transforms3d
+tqdm
