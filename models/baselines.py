@@ -23,6 +23,7 @@ Baseline 4: Where2ActNetwork
 """
 
 import math
+import os
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -56,14 +57,13 @@ class CLIPTextEncoder(nn.Module):
         self.freeze = freeze
         self._clip_available = False
 
+        clip_source = os.environ.get(
+            "GRASPMIND_CLIP_MODEL", "openai/clip-vit-base-patch32"
+        )
         try:
             from transformers import CLIPModel, CLIPTokenizer
-            self.clip_model = CLIPModel.from_pretrained(
-                "openai/clip-vit-base-patch32"
-            )
-            self.clip_tokenizer = CLIPTokenizer.from_pretrained(
-                "openai/clip-vit-base-patch32"
-            )
+            self.clip_model = CLIPModel.from_pretrained(clip_source)
+            self.clip_tokenizer = CLIPTokenizer.from_pretrained(clip_source)
             self.clip_dim = self.clip_model.config.text_config.hidden_size  # 512
             self.proj = nn.Linear(self.clip_dim, feat_dim)
 
@@ -74,8 +74,14 @@ class CLIPTextEncoder(nn.Module):
             self._clip_available = True
             print(f"  [CLIPTextEncoder] Loaded CLIP (dim={self.clip_dim} → {feat_dim})")
 
-        except (ImportError, OSError) as e:
-            print(f"  [CLIPTextEncoder] CLIP not available ({e}), using fallback encoder")
+        except (ImportError, OSError, ValueError) as e:
+            if os.environ.get("GRASPMIND_ALLOW_CLIP_FALLBACK", "0") != "1":
+                raise RuntimeError(
+                    f"Failed to load CLIP from '{clip_source}'. Install the pinned "
+                    "dependencies, allow Hugging Face downloads, or set "
+                    "GRASPMIND_CLIP_MODEL to a local CLIP directory."
+                ) from e
+            print(f"  [CLIPTextEncoder] CLIP unavailable ({e}); using test-only fallback")
             # Fallback: 和 LanguageEncoder 相同结构
             self._fallback = LanguageEncoder(feat_dim=feat_dim)
             self.proj = nn.Identity()

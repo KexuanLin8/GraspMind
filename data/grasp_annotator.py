@@ -10,7 +10,7 @@ GraspMind - 抓取标注自动生成器 (几何方法)
 这比试抓方法快 100 倍，且标签质量足够好用于训练。
 
 用法:
-    python3 grasp_annotator.py --data_dir ~/GraspMind/data/scenes
+    python3 grasp_annotator.py --data_dir <DATA_DIR>
     python3 grasp_annotator.py --quick_test
 """
 
@@ -27,8 +27,9 @@ import numpy as np
 
 def parse_args():
     parser = argparse.ArgumentParser(description="GraspMind Geometric Affordance Annotator")
+    repo_root = Path(__file__).resolve().parent.parent
     parser.add_argument("--data_dir", type=str,
-                        default=str(Path.home() / "GraspMind" / "data" / "scenes"))
+                        default=str(repo_root / "data" / "scenes"))
     parser.add_argument("--object_radius", type=float, default=0.08,
                         help="目标物体估计半径 (m)")
     parser.add_argument("--grasp_radius", type=float, default=0.12,

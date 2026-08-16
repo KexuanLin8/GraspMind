@@ -1,0 +1,12 @@
+-r requirements.txt
+
+# Optional closed-loop ManiSkill/SAPIEN evaluation stack.
+# ManiSkill 3.0.1 requires mplib 0.1.1 on Linux.
+mani-skill==3.0.1
+sapien==3.0.3
+mplib==0.1.1
+gymnasium==0.29.1
+transforms3d==0.4.2
+trimesh>=4.0,<5
+opencv-python==4.9.0.80
+

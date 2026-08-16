@@ -16,7 +16,7 @@ from typing import List, Dict, Tuple, Optional
 from dataclasses import dataclass, field
 
 # 导入场景生成器的物体信息
-from scene_generator import (
+from object_catalog import (
     YCB_OBJECT_INFO, ALL_YCB_OBJECTS,
     CATEGORY_GROUPS, COLOR_GROUPS,
     SceneConfig,
@@ -501,8 +501,9 @@ if __name__ == "__main__":
     parser.add_argument("--num_objects", type=int, default=5)
     parser.add_argument("--difficulty", type=str, default="medium")
     parser.add_argument("--seed", type=int, default=42)
+    repo_root = Path(__file__).resolve().parent.parent
     parser.add_argument("--save_path", type=str,
-                        default=str(Path.home() / "GraspMind" / "data" / "iasc_configs.json"))
+                        default=str(repo_root / "data" / "iasc_configs.json"))
     args = parser.parse_args()
 
     print("Generating IASC curriculum dataset...")

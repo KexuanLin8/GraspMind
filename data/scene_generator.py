@@ -150,7 +150,8 @@ class DataCollector:
         image_size: int = 256,
     ):
         self.num_envs = num_envs
-        self.save_dir = Path(save_dir or Path.home() / "GraspMind" / "data" / "scenes")
+        repo_root = Path(__file__).resolve().parent.parent
+        self.save_dir = Path(save_dir) if save_dir else repo_root / "data" / "scenes"
         self.image_size = image_size
 
         # 创建保存目录

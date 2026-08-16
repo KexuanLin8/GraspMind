@@ -1,26 +1,16 @@
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 *.egg-info/
-dist/
-build/
-.eggs/
+.pytest_cache/
+.idea/
+.vscode/
+.DS_Store
 
+data/scenes_*/
 outputs/
 checkpoints/
+logs/
 *.pt
 *.pth
-*.ckpt
+*.tar.gz
 
-data/scenes*/
-data/raw/
-*.npy
-*.npz
-
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.DS_Store
-Thumbs.db

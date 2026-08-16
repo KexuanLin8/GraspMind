@@ -1,13 +1,17 @@
-torch>=2.0
-numpy
-scipy
-scikit-learn
-matplotlib
-open3d
-transformers
-Pillow
-gymnasium
-mani_skill>=3.0
-sapien>=3.0
-transforms3d
-tqdm
+# Core dependencies for training, evaluation, and procedural data generation.
+# PyTorch is installed separately by setup_env.sh to select the CUDA wheel.
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.4.2
+transformers==4.44.2
+huggingface-hub==0.24.6
+safetensors>=0.4.3,<0.5
+tokenizers>=0.19,<0.20
+sentencepiece>=0.2,<0.3
+ftfy>=6.2,<7
+regex>=2024.5
+tqdm>=4.66,<5
+matplotlib>=3.8,<3.9
+seaborn>=0.13,<0.14
+Pillow>=10,<11
+
