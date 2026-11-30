@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use GraspMind in your research, please cite the accompanying article."
+type: software
+title: GraspMind
+authors:
+  - family-names: Lin
+    given-names: Kexuan
+    orcid: "https://orcid.org/0009-0005-2236-5590"
+repository-code: "https://github.com/KexuanLin8/GraspMind"
+url: "https://github.com/KexuanLin8/GraspMind"
+preferred-citation:
+  type: article
+  title: "GraspMind: Multi-granularity language-conditioned affordance grounding and grasp-candidate prediction for robotic grasping"
+  authors:
+    - family-names: Lin
+      given-names: Kexuan
+      orcid: "https://orcid.org/0009-0005-2236-5590"
+  journal: Expert Systems with Applications
+  year: 2027
+  volume: "335"
+  start: "135061"
+  doi: "10.1016/j.eswa.2026.135061"
+  url: "https://doi.org/10.1016/j.eswa.2026.135061"
